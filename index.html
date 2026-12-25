@@ -25,7 +25,13 @@ h1{font-size:34px;text-align:center;background:linear-gradient(90deg,var(--t),va
 .screen{aspect-ratio:16/9;border-radius:18px;background:#000;display:flex;align-items:flex-end;justify-content:center;padding:10px}
 #toast{position:fixed;pointer-events:none;bottom:calc(90px + env(safe-area-inset-bottom,0px));left:50%;translate:-50%;background:var(--p);border-radius:20px;padding:6px 18px;display:none;z-index:9;width:max-content;max-width:90%}
 .eco *{animation:none!important;transition:none!important}
-</style></head><body><div id="app"></div><div id="toast"></div><script>
+button{min-height:44px;border-radius:16px;transition:transform .12s;box-shadow:0 6px 16px #19f0d033}button:active{transform:scale(.93)}
+button.g{background:linear-gradient(180deg,#12304a,#0a1c28);border-color:#2b8cff66}
+.c>button,.glow button{width:100%;margin:5px 0}.c p button{width:auto}
+nav button{display:flex;flex-direction:column;align-items:center;min-width:58px;box-shadow:none}nav button.on{background:#19f0d01f}nav i{font:normal 20px/1.4 V}
+.top{display:flex;justify-content:space-between;align-items:center}.top h2{color:var(--t);text-shadow:0 0 12px #19f0d0}
+.hero{height:230px;border:1px solid #ffffff22;box-shadow:0 14px 34px #2b8cff44}.po{border:1px solid #ffffff22}
+</style></head><body><script>window.FIXED="site"</script><div id="app"></div><div id="toast"></div><script>
 const $=s=>document.querySelector(s),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),en=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const CATS=['انیمه','ترکی','کره‌ای'],DAYS=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
 let T=['شمشیر مهتاب','پل بسفر','باران در سئول','اژدهای نئون','شب‌های ازمیر','کافهٔ نیمه‌شب'].map((n,i)=>({id:i,n,c:CATS[i%3],r:(9.4-i*.2).toFixed(1),d:DAYS[i%7],v:980-i*97}));
@@ -42,7 +48,7 @@ const sup=()=>`<div class="c"><h3>🎧 پشتیبانی</h3><select id="ty"><opt
 function auth(){if(S.sup)return b('→ بازگشت','sup','','g')+sup();
 const f=[,`<input id="u" placeholder="ایمیل یا شمارهٔ موبایل">${b('ادامه','send')}<hr style="margin:12px 0;opacity:.2"><input id="k" placeholder="توکن دسترسی">${b('ورود با توکن','key','','g')}`,,`<input id="name" placeholder="نام کاربری">${b('ادامه','name')}`,`<input id="p1" type="password" placeholder="رمز (حداقل ۶ نویسه)"><input id="p2" type="password" placeholder="تکرار رمز">${b('ساخت حساب','pass')}`][S.step];
 return `<h1>ماه‌نما</h1><div class="float">${T.slice(0,3).map(po).join('')}</div><div class="glow"><div class="c">${f}<p>${b('توکن نداری؟ پشتیبانی','sup','','g')}</p></div></div>`}
-function home(){const h=T[S.slide%T.length],c=T.filter(t=>D.cont[t.id]);return `<div class="hero" style="${bg(h.id)}"><h2>${esc(h.n)}</h2><div class="wrap">${b('▶ تماشا','open',h.id)}${b('بعدی ‹','slide','','g')}</div></div>${row('ادامهٔ تماشا',c)}<h3>پربیننده‌ها</h3><div class="row">${[...T].sort((a,b)=>b.v-a.v).slice(0,5).map((t,i)=>`<span class="n">${fa(i+1)}</span>`+po(t)).join('')}</div>${row('تازه‌ها',T.slice(-4).reverse())}${CATS.map(x=>row(x,T.filter(t=>t.c==x))).join('')}`}
+function home(){const h=T[S.slide%T.length],c=T.filter(t=>D.cont[t.id]);return `<div class="top"><h2>☾ ماه‌نما</h2>${b('🔍 جستجو','tab','cats','g')}</div><div class="row">${CATS.map(x=>b(x,'goc',x,'g')).join('')}</div><div class="hero" style="${bg(h.id)}"><h2>${esc(h.n)}</h2><div class="wrap">${b('▶ تماشا','open',h.id)}${b('بعدی ‹','slide','','g')}</div></div>${row('ادامهٔ تماشا',c)}${row('تازه‌ها',T.slice(-4).reverse())}<h3>پربیننده‌ها</h3><div class="row">${[...T].sort((a,b)=>b.v-a.v).slice(0,5).map((t,i)=>`<span class="n">${fa(i+1)}</span>`+po(t)).join('')}</div>${CATS.map(x=>row(x,T.filter(t=>t.c==x))).join('')}`}
 const list=()=>T.filter(t=>(!S.cat||t.c==S.cat)&&t.n.includes(S.q)).map(po).join('')||'<p>چیزی پیدا نشد</p>';
 function tab(){if(S.tab=='home')return home();
 if(S.tab=='cats')return `<input id="q" placeholder="جستجو" value="${esc(S.q)}"><div class="wrap">${['همه',...CATS].map(x=>b(x,'cat',x,(S.cat||'همه')==x?'':'g')).join('')}</div><div class="wrap" id="res">${list()}</div>`;
@@ -68,7 +74,7 @@ if(S.a=='staff')x=`<div class="c"><input id="sn" placeholder="نام همکار"
 return `<h1>پنل مدیریت</h1><div class="wrap">${Object.keys(N).map(k=>b(N[k],'at',k,S.a==k?'':'g')).join('')}</div>${x}`}
 function draw(){if(S.v=='splash'){$('#app').innerHTML='<div style="padding-top:30vh"><h1 style="font-size:52px;filter:drop-shadow(0 0 16px #19f0d0)">ماه‌نما</h1><div class="spin"></div></div>';return}
 let h=window.FIXED?'':`<div class="tabs">${[['site','سایت'],['app','اپ کاربر'],['admin','پنل ادمین']].map(m=>b(m[1],'mode',m[0],S.m==m[0]?'':'g')).join('')}</div>`;
-if(S.m=='admin')h+=admin();else if(!S.user)h+=auth();else h+=(S.v=='detail'?detail():S.v=='player'?player():tab())+`<nav>${[['home','🏠 خانه'],['cats','▦ دسته‌ها'],['week','📅 برنامه'],['fav','♥ علاقه‌مندی'],['acc','👤 حساب']].map(n=>b(n[1],'tab',n[0],S.tab==n[0]?'on':'')).join('')}</nav>`;
+if(S.m=='admin')h+=admin();else if(!S.user)h+=auth();else h+=(S.v=='detail'?detail():S.v=='player'?player():tab())+`<nav>${[['home','<i>🏠</i>خانه'],['cats','<i>🧭</i>دسته‌ها'],['week','<i>🗓️</i>برنامه'],['fav','<i>💖</i>علاقه‌مندی'],['acc','<i>👤</i>حساب']].map(n=>b(n[1],'tab',n[0],S.tab==n[0]?'on':'')).join('')}</nav>`;
 $('#app').innerHTML=h}
 function go(o){Object.assign(S,o);const a=$('#app');a.style.animation='none';a.offsetWidth;a.style.animation='';draw();scrollTo(0,0)}
 function timer(){let s=120;clearInterval(timer.i);timer.i=setInterval(()=>{const e=$('#tm');if(!e||--s<0)return clearInterval(timer.i);e.textContent=fa((s/60|0)+':'+String(s%60).padStart(2,'0'))},1000)}
@@ -81,7 +87,7 @@ pass:()=>{if(val('p1').length<6||val('p1')!=val('p2'))return toast('رمز کو�
 forgot:()=>{toast('کد بازیابی ارسال می‌شود');go({step:2});timer()},
 key:()=>{const k=D.keys.find(k=>k.on&&k.k==val('k').toUpperCase());if(!k)return toast('توکن نامعتبر است');if(k.one)k.on=0;D.me='مهمان ویژه';D.ms=1;go({user:D.me,sub:1,v:'tab'})},
 out:()=>(D.me=0,D.ms=0,go({user:null,sub:0,step:1,tab:'home'})),eco:()=>{S.off^=1;document.body.classList.toggle('eco');draw()},
-slide:()=>{S.slide++;draw()},cat:v=>{S.cat=v=='همه'?'':v;draw()},open:v=>go({id:+v,v:'detail'}),
+goc:v=>go({cat:v,tab:'cats'}),slide:()=>{S.slide++;draw()},cat:v=>{S.cat=v=='همه'?'':v;draw()},open:v=>go({id:+v,v:'detail'}),
 fav:()=>{const i=D.fav.indexOf(S.id);i<0?D.fav.push(S.id):D.fav.splice(i,1);draw()},
 play:v=>{if(!S.sub){toast('اول اشتراک بخر');return go({tab:'acc',v:'tab'})}D.cont[S.id]=D.cont[S.id]||5;go({ep:+v,v:'player'})},
 pp:()=>{if(play){clearInterval(play);play=0;return}play=setInterval(()=>{const r=$('#rg');if(!r){clearInterval(play);play=0;return}r.value=+r.value+1;D.cont[S.id]=r.value;if(+r.value>=100){D.cont[S.id]=1;A.play(S.ep%4+1)}},250)},
@@ -97,5 +103,5 @@ delt:i=>{if(T.length<4)return toast('حداقل سه اثر بماند');T=T.fil
 mk:()=>{D.keys.push({k:'PN-'+Math.random().toString(36).slice(2,8).toUpperCase(),on:1,one:val('one')});draw()},rev:i=>{D.keys[i].on=0;draw()},ban:i=>{D.users[i].on^=1;draw()},delc:i=>{D.com.splice(i,1);draw()},delm:i=>{D.msg.splice(i,1);draw()},staff:()=>{if(!val('sn'))return;D.staff.push(val('sn')+' — '+val('role'));draw()}};
 document.onclick=e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.tagName=='BUTTON'){const w=document.createElement('i'),r=t.getBoundingClientRect();w.className='w';w.style.cssText=`left:${e.clientX-r.left-10}px;top:${e.clientY-r.top-10}px`;t.append(w);setTimeout(()=>w.remove(),600)}A[t.dataset.a](t.dataset.v);save()};
 document.oninput=e=>{if(e.target.id=='q'){S.q=e.target.value;$('#res').innerHTML=list()}};
-if(D.me){S.user=D.me;S.sub=D.ms||0}draw();setTimeout(()=>go({v:'tab'}),1400);
+if(D.me){S.user=D.me;S.sub=D.ms||0}draw();setTimeout(()=>go({v:'tab'}),1400);setInterval(()=>{if(S.user&&S.m!='admin'&&S.v=='tab'&&S.tab=='home'&&scrollY<50){S.slide++;const y=document.querySelector('.hero'),t=T[S.slide%T.length];if(y){y.style.cssText=bg(t.id);y.querySelector('h2').textContent=t.n;y.querySelector('button').dataset.v=t.id}}},5000);
 </script></body></html>
